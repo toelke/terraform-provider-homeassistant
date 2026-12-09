@@ -6,6 +6,11 @@ Breaking changes are marked **Breaking** (ADR-0018, ADR-0019).
 
 ## Unreleased
 
+## 1.2.0
+
+Supports Home Assistant 2026.7 to 2026.12. No breaking changes: state from 1.1.0 upgrades without
+changes. Read the Home Assistant 2026.12 entries before upgrading Home Assistant.
+
 - New resources `homeassistant_device_label` and `homeassistant_entity_label`: one label on a
   device or entity, leaving its other labels alone, so labels set in the UI stay.
   `labels` on the settings resources remains the complete list. Don't use both for one device or
