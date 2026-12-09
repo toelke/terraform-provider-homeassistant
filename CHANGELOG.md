@@ -40,6 +40,10 @@ Breaking changes are marked **Breaking** (ADR-0018, ADR-0019).
   `platform`, and `entity_category` filters. Each entry has `id`, `entity_id`, `unique_id`,
   `platform`, `device_id`, `entity_category`, `disabled_by`, and `hidden_by`. One read and a `for`
   expression find the primary entities of many devices (#89, #90).
+- Documented: on `homeassistant_entities`, `homeassistant_entity_registry` and
+  `homeassistant_devices`, a filter that is `null` counts as not set and matches everything, e.g. a
+  `device_id` from `lookup(…, null)`. The `homeassistant_entities` example shows a `precondition`
+  that guards against it (#127).
 - New resources `homeassistant_assist_pipeline` and `homeassistant_preferred_assist_pipeline`: Assist
   pipelines (conversation agent, speech-to-text, text-to-speech, wake word) and which one is
   preferred (#119).

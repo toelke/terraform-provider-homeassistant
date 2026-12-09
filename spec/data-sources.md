@@ -44,7 +44,29 @@ data "homeassistant_entities" "bedroom_lights" {
 }
 ```
 
-Every filter is optional, and an entity must match all that are set.
+Every filter is optional, and an entity must match all that are set. A filter that is `null`
+counts as not set: the plugin framework gives the provider the same null for an omitted attribute
+and an explicit `null`, so the provider cannot reject it (issue #127). A `device_id` computed with
+`lookup(var.ids, each.key, null)` therefore matches every entity for a missing key, not none. The
+descriptions say so, and the example guards the value with a `precondition`:
+
+```hcl
+data "homeassistant_entities" "motion" {
+  for_each  = toset(var.rooms)
+  device_id = lookup(var.motion_sensor_device_ids, each.key, null)
+  domain    = "binary_sensor"
+
+  lifecycle {
+    precondition {
+      condition     = lookup(var.motion_sensor_device_ids, each.key, null) != null
+      error_message = "No motion sensor device ID for room ${each.key}."
+    }
+  }
+}
+```
+
+The same holds for the filters of `homeassistant_entity_registry` and `homeassistant_devices`
+([registries.md](registries.md)).
 
 | Argument | Type | Notes |
 |---|---|---|

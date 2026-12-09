@@ -3,12 +3,12 @@
 page_title: "homeassistant_devices Data Source - homeassistant"
 subcategory: ""
 description: |-
-  Lists the devices that match every filter that is set (config/device_registry/list). Without filters, it lists every device. Filters compare exactly.
+  Lists the devices that match every filter that is set (config/device_registry/list). Without filters, it lists every device. A filter that is null counts as not set, so a value from a lookup that returns null removes the filter instead of matching nothing. Guard such a value with a precondition. Filters compare exactly.
 ---
 
 # homeassistant_devices (Data Source)
 
-Lists the devices that match every filter that is set (`config/device_registry/list`). Without filters, it lists every device. Filters compare exactly.
+Lists the devices that match every filter that is set (`config/device_registry/list`). Without filters, it lists every device. A filter that is `null` counts as not set, so a value from a lookup that returns `null` removes the filter instead of matching nothing. Guard such a value with a `precondition`. Filters compare exactly.
 
 ## Example Usage
 

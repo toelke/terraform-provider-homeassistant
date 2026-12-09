@@ -64,13 +64,16 @@ func (d *entityRegistryDataSource) Schema(_ context.Context, _ datasource.Schema
 	}
 	resp.Schema = schema.Schema{
 		Description: "Lists the entries of the entity registry that match every filter that is set " +
-			"(`config/entity_registry/list`). Without filters, it lists every entry. Unlike " +
+			"(`config/entity_registry/list`). Without filters, it lists every entry. A filter that " +
+			"is `null` counts as not set, so a value from a lookup that returns `null` removes the " +
+			"filter instead of matching nothing. Guard such a value with a `precondition`. Unlike " +
 			"`homeassistant_entities`, it includes disabled entities, and it has no state or " +
 			"attributes. Filters compare exactly.",
 		Attributes: map[string]schema.Attribute{
 			"device_id": schema.StringAttribute{
-				Description: "Only entities of the device with this ID.",
-				Optional:    true,
+				Description: "Only entities of the device with this ID. `null` is no filter and " +
+					"matches every entry.",
+				Optional: true,
 			},
 			"domain": schema.StringAttribute{
 				Description: "Only entities of this domain, e.g. `light`.",
