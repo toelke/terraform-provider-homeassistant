@@ -345,6 +345,8 @@ or after a rename): the create finds the label present, and the destroy removes 
   the `.`), `platform` (the integration, e.g. `mqtt`), `entity_category` (any value, e.g.
   `config` or `diagnostic`, so categories HA adds later work too). As on
   `homeassistant_devices`, a filter set to `""` matches only that value, so it matches no entry.
+  A filter set to `null` counts as not set and matches every entry (see `homeassistant_entities`
+  in [data-sources.md](data-sources.md)).
   `entities` is a list of objects with `id` (the registry ID, ADR-0025),
   `entity_id`, `unique_id`, `platform`, `device_id`, `entity_category`, `disabled_by` and
   `hidden_by` (each null when unset), sorted by `entity_id`. HA keeps whatever hashable

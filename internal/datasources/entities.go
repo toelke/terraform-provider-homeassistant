@@ -52,8 +52,10 @@ func (d *entitiesDataSource) Metadata(_ context.Context, req datasource.Metadata
 func (d *entitiesDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		Description: "Lists the entities that match every filter that is set (`GET /api/states`). " +
-			"Without filters, it lists every entity. There is no filter on the current state, so " +
-			"the result only changes when entities or their registry entries change.",
+			"Without filters, it lists every entity. A filter that is `null` counts as not set, so " +
+			"a value from a lookup that returns `null` removes the filter instead of matching " +
+			"nothing. Guard such a value with a `precondition`. There is no filter on the current " +
+			"state, so the result only changes when entities or their registry entries change.",
 		Attributes: map[string]schema.Attribute{
 			"domain": schema.StringAttribute{
 				Description: "Only entities of this domain, e.g. `light`.",
@@ -86,7 +88,8 @@ func (d *entitiesDataSource) Schema(_ context.Context, _ datasource.SchemaReques
 			},
 			"device_id": schema.StringAttribute{
 				Description: "Only entities of this device, given by device ID. An unknown device matches " +
-					"no entities. To look up a device by name, use `data.homeassistant_device`.",
+					"no entities, but `null` is no filter and matches every entity. To look up a " +
+					"device by name, use `data.homeassistant_device`.",
 				Optional: true,
 			},
 			"hidden": schema.BoolAttribute{
