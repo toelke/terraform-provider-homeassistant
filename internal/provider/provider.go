@@ -106,6 +106,8 @@ func (p *HomeAssistantProvider) Resources(_ context.Context) []func() resource.R
 		resources.NewEntityLabel,
 		resources.NewEntitySettings,
 		resources.NewEnergyPreferences,
+		resources.NewAppRepository,
+		resources.NewApp,
 		resources.NewESPHome,
 		resources.NewFloor,
 		resources.NewInputBoolean,

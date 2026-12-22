@@ -57,6 +57,7 @@ Which operation uses which transport:
 | Entity states, single state | REST | `GET /api/states`, `GET /api/states/<entity_id>` |
 | Templates | REST | `POST /api/template` |
 | Instance config | REST | `GET /api/config` |
+| App repositories and apps | WS | `supervisor/api` for `/store` and `/addons` |
 | Automation / script / scene config | REST | `GET/POST/DELETE /api/config/<domain>/config/<id>` |
 | Config flows (create, reconfigure) | REST | `POST /api/config/config_entries/flow`, `POST/DELETE …/flow/<flow_id>` |
 | Options flows (read, set options) | REST | `POST /api/config/config_entries/options/flow`, `POST/DELETE …/options/flow/<flow_id>` |
@@ -93,6 +94,8 @@ Which operation uses which transport:
 
 | Name | ID kind | Spec |
 |---|---|---|
+| `homeassistant_app_repository` | repository slug | [apps.md](apps.md) |
+| `homeassistant_app` | full app slug | [apps.md](apps.md) |
 | `homeassistant_floor` | generated | [registries.md](registries.md) |
 | `homeassistant_area` | generated | [registries.md](registries.md) |
 | `homeassistant_label` | generated | [registries.md](registries.md) |

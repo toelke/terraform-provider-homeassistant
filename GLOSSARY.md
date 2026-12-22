@@ -5,6 +5,9 @@ term from this file.
 
 ## Home Assistant terms
 
+**App** — A service installed by Supervisor from an app repository, formerly called an add-on.
+Its full slug includes the repository slug, e.g. `core_mosquitto`.
+
 **Home Assistant (HA)** — The home automation server this provider manages. Also called "the
 instance" or "the target".
 
