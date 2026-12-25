@@ -1,0 +1,1 @@
+tofu import homeassistant_app_repository.examples 12345678
