@@ -173,6 +173,18 @@ Alternatively, use a `dev_overrides` block in your CLI configuration
 (`provider_installation { dev_overrides { "toelke/homeassistant" = "<dir of the binary>" } }`)
 and skip `tofu init`, as OpenTofu advises.
 
+### Vulnerability fixes on forks
+
+The [Vulnerability fixes workflow](.github/workflows/vuln-fix.yml) pushes verified dependency
+updates to `deps/vuln-fixes`. To let it open a pull request against your fork's `main`, go to
+**Settings → Actions → General → Workflow permissions** in the fork and enable
+**Allow GitHub Actions to create and approve pull requests**. This also permits workflows with
+sufficient permissions to approve PRs. The fix workflow only opens or updates its PR
+([ADR-0027](adr/0027-dependency-bumps-forced-by-security-gates.md)).
+
+If you prefer to leave that setting disabled, use the link in the failed publish job's summary
+to open the PR manually. Check that the base repository is your fork.
+
 ### Releasing
 
 Pushing a `v*` tag runs [`.github/workflows/release.yml`](.github/workflows/release.yml).

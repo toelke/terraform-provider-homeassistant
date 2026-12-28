@@ -160,7 +160,24 @@ jobs:
           done
           pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$pr" ]; then
-            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body"
+            status=0
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/body" \
+                2>"$RUNNER_TEMP/create.err" || status=$?
+            cat "$RUNNER_TEMP/create.err" >&2
+            if [ "$status" -ne 0 ]; then
+              if grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/create.err"; then
+                repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+                echo "::error::GitHub Actions cannot open the fix PR. See $repo/settings/actions or open it manually from the run summary."
+                {
+                  echo "### Vulnerability fix ready for review"
+                  echo "The verified fix is on [$BRANCH]($repo/tree/$BRANCH)."
+                  echo "[Open a pull request against main]($repo/compare/main...$BRANCH?expand=1)."
+                  echo
+                  echo "For future runs, a maintainer can enable **Allow GitHub Actions to create and approve pull requests** in [Workflow permissions]($repo/settings/actions)."
+                } >> "$GITHUB_STEP_SUMMARY"
+              fi
+              exit "$status"
+            fi
           else
             gh pr edit "$pr" --title "$TITLE" --body-file "$RUNNER_TEMP/body"
           fi
