@@ -122,6 +122,16 @@ TF_ACC=1 TF_ACC_TERRAFORM_PATH="$(which tofu)" \
 
 `HOMEASSISTANT_IMAGE_TAG` is optional and defaults to the newest version in the CI matrix.
 
+The [app tests](internal/appacc/) exercise OpenTofu against a simulated Supervisor.
+For a real installation, set `TF_ACC_HAOS_URL` and `TF_ACC_HAOS_TOKEN` to an isolated
+HAOS instance and its admin token. Run the same acceptance command with
+`./internal/appacc` as the package. The test adds the Home Assistant example
+repository, installs and configures its example app, imports both resources,
+then removes them. Start with both absent. To check boot behaviour separately,
+apply the [example](examples/resources/homeassistant_app/resource.tf), reboot
+the test host, verify the app is stopped, then start it manually and check
+the configured message in its logs. A subsequent plan should be empty.
+
 The tests in [`internal/scheduleracc`](internal/scheduleracc/) need the Scheduler custom
 integration. Their container gets a pinned release of it, which `acctest.Install` downloads from
 GitHub and checks against its SHA-256, so they need network access to GitHub.

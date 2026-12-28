@@ -6,6 +6,9 @@ Breaking changes are marked **Breaking** (ADR-0018, ADR-0019).
 
 ## Unreleased
 
+- New resources `homeassistant_app_repository` and `homeassistant_app` manage Supervisor
+  app sources, installation, options, boot, watchdog, automatic updates and protection (#136).
+
 ## 1.2.0
 
 Supports Home Assistant 2026.7 to 2026.12. No breaking changes: state from 1.1.0 upgrades without
